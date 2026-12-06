@@ -1,0 +1,185 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..73173f3 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -54,6 +54,8 @@ from .termui import secho as secho
+ from .termui import style as style
+ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
++from .types import BYTESIZE as BYTESIZE
++from .types import ByteSize as ByteSize
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
+ from .types import File as File
+@@ -68,6 +70,7 @@ from .types import Tuple as Tuple
+ from .types import UNPROCESSED as UNPROCESSED
+ from .types import UUID as UUID
+ from .utils import echo as echo
++from .utils import format_bytes as format_bytes
+ from .utils import format_filename as format_filename
+ from .utils import get_app_dir as get_app_dir
+ from .utils import open_file as open_file
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..ddc9c3a 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,6 +4,7 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+@@ -907,6 +908,95 @@ class UUIDParameterType(ParamType[uuid.UUID]):
+         return "UUID"
+ 
+ 
++_BYTE_UNITS: dict[str, int] = {
++    "": 1,
++    "b": 1,
++    "k": 1024,
++    "m": 1024**2,
++    "g": 1024**3,
++    "t": 1024**4,
++    "kb": 1000,
++    "mb": 1000**2,
++    "gb": 1000**3,
++    "tb": 1000**4,
++    "kib": 1024,
++    "mib": 1024**2,
++    "gib": 1024**3,
++    "tib": 1024**4,
++}
++_BYTE_SIZE = re.compile(r"(\d+(?:\.\d+)?)\s*([a-z]*)", re.IGNORECASE)
++
++
++class ByteSize(ParamType[int, int | str]):
++    """Converts sizes such as ``512``, ``10k``, ``1.5MiB`` or ``2GB`` to an
++    integer number of bytes.
++
++    A bare number or ``b`` is bytes. ``KiB``, ``MiB``, ``GiB`` and ``TiB``
++    and the single letters ``k``, ``m``, ``g`` and ``t`` are powers of 1024.
++    ``KB``, ``MB``, ``GB`` and ``TB`` are powers of 1000. Units are
++    case-insensitive and may be separated from the number by spaces.
++    Fractions are rounded down to whole bytes.
++
++    :param min: smallest accepted number of bytes.
++    :param max: largest accepted number of bytes.
++    """
++
++    name = "bytesize"
++
++    def __init__(self, min: int | None = None, max: int | None = None) -> None:
++        self.min = min
++        self.max = max
++
++    def to_info_dict(self) -> dict[str, t.Any]:
++        info_dict = super().to_info_dict()
++        info_dict["min"] = self.min
++        info_dict["max"] = self.max
++        return info_dict
++
++    def convert(
++        self, value: int | str, param: Parameter | None, ctx: Context | None
++    ) -> int:
++        if isinstance(value, int) and not isinstance(value, bool):
++            result = value
++            shown: t.Any = value
++        else:
++            shown = str(value).strip()
++            match = _BYTE_SIZE.fullmatch(shown)
++            factor = None if match is None else _BYTE_UNITS.get(match.group(2).lower())
++
++            if match is None or factor is None:
++                self.fail(
++                    _("{value!r} is not a valid size.").format(value=shown),
++                    param,
++                    ctx,
++                )
++
++            result = int(float(match.group(1)) * factor)
++
++        if self.min is not None and result < self.min:
++            self.fail(
++                _("{value!r} is smaller than the minimum of {minimum} bytes.").format(
++                    value=shown, minimum=self.min
++                ),
++                param,
++                ctx,
++            )
++
++        if self.max is not None and result > self.max:
++            self.fail(
++                _("{value!r} is larger than the maximum of {maximum} bytes.").format(
++                    value=shown, maximum=self.max
++                ),
++                param,
++                ctx,
++            )
++
++        return result
++
++    def __repr__(self) -> str:
++        return "BYTESIZE"
++
++
+ class FileInfoDict(ParamTypeInfoDict):
+     mode: str
+     encoding: str | None
+@@ -1429,6 +1519,9 @@ BOOL: t.Final[BoolParamType] = BoolParamType()
+ #: A UUID parameter.
+ UUID: t.Final[UUIDParameterType] = UUIDParameterType()
+ 
++#: A :class:`ByteSize` without limits.
++BYTESIZE: t.Final[ByteSize] = ByteSize()
++
+ 
+ class OptionHelpExtra(t.TypedDict, total=False):
+     envvars: tuple[str, ...]
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..6ee698b 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -427,6 +427,41 @@ def open_file(
+     return f
+ 
+ 
++def format_bytes(size: int, binary: bool = True) -> str:
++    """Format a number of bytes for humans, e.g. ``1.5 KiB``.
++
++    One decimal is shown and a trailing ``.0`` is dropped. Values below one
++    unit are shown as ``N B``.
++
++    :param size: a non-negative number of bytes.
++    :param binary: use powers of 1024 (``KiB``) instead of 1000 (``KB``).
++    """
++    if size < 0:
++        raise ValueError("size must not be negative")
++
++    base = 1024 if binary else 1000
++    units = ("KiB", "MiB", "GiB", "TiB") if binary else ("KB", "MB", "GB", "TB")
++
++    if size < base:
++        return f"{size} B"
++
++    value = float(size)
++    unit = units[0]
++
++    for unit in units:
++        value /= base
++
++        if value < base:
++            break
++
++    text = f"{value:.1f}"
++
++    if text.endswith(".0"):
++        text = text[:-2]
++
++    return f"{text} {unit}"
++
++
+ def format_filename(
+     filename: str | bytes | os.PathLike[str] | os.PathLike[bytes],
+     shorten: bool = False,

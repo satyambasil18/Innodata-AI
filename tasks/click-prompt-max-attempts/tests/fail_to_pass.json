@@ -1,0 +1,10 @@
+[
+ "tests/test_feature_taskforge.py::test_choice_type_counts_attempts",
+ "tests/test_feature_taskforge.py::test_empty_input_is_not_an_attempt",
+ "tests/test_feature_taskforge.py::test_error_goes_to_stderr_with_err_flag",
+ "tests/test_feature_taskforge.py::test_gives_up_after_max_attempts",
+ "tests/test_feature_taskforge.py::test_max_attempts_one",
+ "tests/test_feature_taskforge.py::test_raises_abort_when_called_directly",
+ "tests/test_feature_taskforge.py::test_success_within_budget",
+ "tests/test_feature_taskforge.py::test_valid_first_try_with_max_attempts_one"
+]

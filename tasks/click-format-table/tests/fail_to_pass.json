@@ -1,0 +1,13 @@
+[
+ "tests/test_feature_taskforge.py::test_align_shorter_than_columns_defaults_to_left",
+ "tests/test_feature_taskforge.py::test_ansi_does_not_affect_widths",
+ "tests/test_feature_taskforge.py::test_basic_alignment_without_headers",
+ "tests/test_feature_taskforge.py::test_cells_are_stringified",
+ "tests/test_feature_taskforge.py::test_empty_inputs",
+ "tests/test_feature_taskforge.py::test_headers_get_a_rule",
+ "tests/test_feature_taskforge.py::test_headers_only_wider_than_body",
+ "tests/test_feature_taskforge.py::test_importable_from_formatting_module",
+ "tests/test_feature_taskforge.py::test_padding",
+ "tests/test_feature_taskforge.py::test_right_alignment_and_default_left",
+ "tests/test_feature_taskforge.py::test_short_rows_are_padded_and_trailing_space_stripped"
+]

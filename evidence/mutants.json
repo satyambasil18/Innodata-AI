@@ -1,0 +1,670 @@
+{
+ "click-duration-param-type": [
+  {
+   "file": "src/click/types.py",
+   "mutant": 0,
+   "line": 913,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 1,
+   "line": 913,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 2,
+   "line": 913,
+   "change": "BinOp",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 3,
+   "line": 913,
+   "change": "BinOp",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 4,
+   "line": 914,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 5,
+   "line": 914,
+   "change": "BinOp",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 6,
+   "line": 946,
+   "change": "Compare",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 7,
+   "line": 947,
+   "change": "Compare",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 8,
+   "line": 951,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 9,
+   "line": 955,
+   "change": "Compare",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 10,
+   "line": 958,
+   "change": "Compare",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 11,
+   "line": 961,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 12,
+   "line": 963,
+   "change": "Compare",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 13,
+   "line": 967,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 14,
+   "line": 967,
+   "change": "BinOp",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 15,
+   "line": 970,
+   "change": "Compare",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 16,
+   "line": 970,
+   "change": "BoolOp",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 17,
+   "line": 971,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 18,
+   "line": 991,
+   "change": "Compare",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 19,
+   "line": 1000,
+   "change": "Compare",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 20,
+   "line": 1000,
+   "change": "Compare",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 21,
+   "line": 1000,
+   "change": "BoolOp",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 22,
+   "line": 1009,
+   "change": "Compare",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 23,
+   "line": 1009,
+   "change": "Compare",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 24,
+   "line": 1009,
+   "change": "BoolOp",
+   "killed": true
+  }
+ ],
+ "click-mutually-exclusive-options": [
+  {
+   "file": "src/click/core.py",
+   "mutant": 0,
+   "line": 3337,
+   "change": "Compare",
+   "killed": true
+  },
+  {
+   "file": "src/click/core.py",
+   "mutant": 1,
+   "line": 3337,
+   "change": "BoolOp",
+   "killed": true
+  },
+  {
+   "file": "src/click/core.py",
+   "mutant": 2,
+   "line": 3339,
+   "change": "Compare",
+   "killed": true
+  },
+  {
+   "file": "src/click/core.py",
+   "mutant": 3,
+   "line": 3343,
+   "change": "Compare",
+   "killed": true
+  },
+  {
+   "file": "src/click/core.py",
+   "mutant": 4,
+   "line": 3347,
+   "change": "Compare",
+   "killed": true
+  }
+ ],
+ "click-format-table": [
+  {
+   "file": "src/click/formatting.py",
+   "mutant": 0,
+   "line": 36,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/formatting.py",
+   "mutant": 1,
+   "line": 52,
+   "change": "Compare",
+   "killed": true
+  },
+  {
+   "file": "src/click/formatting.py",
+   "mutant": 2,
+   "line": 53,
+   "change": "Compare",
+   "killed": true
+  },
+  {
+   "file": "src/click/formatting.py",
+   "mutant": 3,
+   "line": 53,
+   "change": "BinOp",
+   "killed": true
+  },
+  {
+   "file": "src/click/formatting.py",
+   "mutant": 4,
+   "line": 59,
+   "change": "BinOp",
+   "killed": true
+  },
+  {
+   "file": "src/click/formatting.py",
+   "mutant": 5,
+   "line": 59,
+   "change": "BinOp",
+   "killed": true
+  },
+  {
+   "file": "src/click/formatting.py",
+   "mutant": 6,
+   "line": 59,
+   "change": "BinOp",
+   "killed": true
+  },
+  {
+   "file": "src/click/formatting.py",
+   "mutant": 7,
+   "line": 61,
+   "change": "BoolOp",
+   "killed": true
+  },
+  {
+   "file": "src/click/formatting.py",
+   "mutant": 8,
+   "line": 62,
+   "change": "BinOp",
+   "killed": false
+  },
+  {
+   "file": "src/click/formatting.py",
+   "mutant": 9,
+   "line": 62,
+   "change": "BinOp",
+   "killed": true
+  },
+  {
+   "file": "src/click/formatting.py",
+   "mutant": 10,
+   "line": 68,
+   "change": "BinOp",
+   "killed": true
+  },
+  {
+   "file": "src/click/formatting.py",
+   "mutant": 11,
+   "line": 68,
+   "change": "BinOp",
+   "killed": true
+  },
+  {
+   "file": "src/click/formatting.py",
+   "mutant": 12,
+   "line": 69,
+   "change": "Compare",
+   "killed": true
+  },
+  {
+   "file": "src/click/formatting.py",
+   "mutant": 13,
+   "line": 69,
+   "change": "BinOp",
+   "killed": true
+  },
+  {
+   "file": "src/click/formatting.py",
+   "mutant": 14,
+   "line": 69,
+   "change": "BinOp",
+   "killed": true
+  },
+  {
+   "file": "src/click/formatting.py",
+   "mutant": 15,
+   "line": 71,
+   "change": "BinOp",
+   "killed": true
+  },
+  {
+   "file": "src/click/formatting.py",
+   "mutant": 16,
+   "line": 75,
+   "change": "Compare",
+   "killed": true
+  },
+  {
+   "file": "src/click/formatting.py",
+   "mutant": 17,
+   "line": 76,
+   "change": "BinOp",
+   "killed": true
+  },
+  {
+   "file": "src/click/formatting.py",
+   "mutant": 18,
+   "line": 77,
+   "change": "Constant",
+   "killed": true
+  }
+ ],
+ "click-prompt-max-attempts": [
+  {
+   "file": "src/click/termui.py",
+   "mutant": 0,
+   "line": 266,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/termui.py",
+   "mutant": 1,
+   "line": 284,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/termui.py",
+   "mutant": 2,
+   "line": 286,
+   "change": "Compare",
+   "killed": true
+  },
+  {
+   "file": "src/click/termui.py",
+   "mutant": 3,
+   "line": 286,
+   "change": "Compare",
+   "killed": true
+  },
+  {
+   "file": "src/click/termui.py",
+   "mutant": 4,
+   "line": 286,
+   "change": "BoolOp",
+   "killed": true
+  }
+ ],
+ "click-bytesize-type": [
+  {
+   "file": "src/click/types.py",
+   "mutant": 0,
+   "line": 912,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 1,
+   "line": 913,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 2,
+   "line": 914,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 3,
+   "line": 915,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 4,
+   "line": 915,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 5,
+   "line": 916,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 6,
+   "line": 916,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 7,
+   "line": 917,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 8,
+   "line": 917,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 9,
+   "line": 918,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 10,
+   "line": 919,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 11,
+   "line": 919,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 12,
+   "line": 920,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 13,
+   "line": 920,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 14,
+   "line": 921,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 15,
+   "line": 921,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 16,
+   "line": 922,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 17,
+   "line": 923,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 18,
+   "line": 923,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 19,
+   "line": 924,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 20,
+   "line": 924,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 21,
+   "line": 925,
+   "change": "Constant",
+   "killed": false
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 22,
+   "line": 925,
+   "change": "Constant",
+   "killed": false
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 23,
+   "line": 959,
+   "change": "BoolOp",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 24,
+   "line": 965,
+   "change": "Compare",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 25,
+   "line": 965,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 26,
+   "line": 967,
+   "change": "Compare",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 27,
+   "line": 967,
+   "change": "Compare",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 28,
+   "line": 967,
+   "change": "BoolOp",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 29,
+   "line": 974,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 30,
+   "line": 974,
+   "change": "BinOp",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 31,
+   "line": 976,
+   "change": "Compare",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 32,
+   "line": 976,
+   "change": "Compare",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 33,
+   "line": 976,
+   "change": "BoolOp",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 34,
+   "line": 985,
+   "change": "Compare",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 35,
+   "line": 985,
+   "change": "Compare",
+   "killed": true
+  },
+  {
+   "file": "src/click/types.py",
+   "mutant": 36,
+   "line": 985,
+   "change": "BoolOp",
+   "killed": true
+  },
+  {
+   "file": "src/click/utils.py",
+   "mutant": 0,
+   "line": 430,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/utils.py",
+   "mutant": 1,
+   "line": 439,
+   "change": "Constant",
+   "killed": true
+  },
+  {
+   "file": "src/click/utils.py",
+   "mutant": 2,
+   "line": 439,
+   "change": "Compare",
+   "killed": true
+  }
+ ]
+}

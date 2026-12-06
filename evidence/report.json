@@ -1,0 +1,227 @@
+[
+ {
+  "task": "click-duration-param-type",
+  "gates": [
+   {
+    "gate": "G0 baseline green",
+    "passed": true,
+    "detail": "2434 passing tests at base commit"
+   },
+   {
+    "gate": "G1 novelty vs base",
+    "passed": true,
+    "detail": "new symbols ['DURATION', 'Duration', '_DURATION_PART', '_DURATION_UNITS']; already present: []"
+   },
+   {
+    "gate": "G2 spec complete / no solution leak",
+    "passed": true,
+    "detail": "public symbols missing from instruction: []; patch lines copied into tests: 0"
+   },
+   {
+    "gate": "G3 nop reward == 0.0",
+    "passed": true,
+    "detail": "reward=0.0"
+   },
+   {
+    "gate": "G4 oracle reward == 1.0",
+    "passed": true,
+    "detail": "reward=1.0"
+   },
+   {
+    "gate": "G5 stability (oracle x3)",
+    "passed": true,
+    "detail": "rewards=[1.0, 1.0, 1.0]"
+   },
+   {
+    "gate": "G6 mutation kill-rate >= 80%",
+    "passed": true,
+    "detail": "25/25 killed (100%); survivors are logged in evidence"
+   },
+   {
+    "gate": "G7 distinct tasks (no shared symbols)",
+    "passed": true,
+    "detail": "5 tasks, shared-symbol pairs: []"
+   }
+  ]
+ },
+ {
+  "task": "click-mutually-exclusive-options",
+  "gates": [
+   {
+    "gate": "G0 baseline green",
+    "passed": true,
+    "detail": "2434 passing tests at base commit"
+   },
+   {
+    "gate": "G1 novelty vs base",
+    "passed": true,
+    "detail": "new symbols ['self.mutually_exclusive']; already present: []"
+   },
+   {
+    "gate": "G2 spec complete / no solution leak",
+    "passed": true,
+    "detail": "public symbols missing from instruction: []; patch lines copied into tests: 0"
+   },
+   {
+    "gate": "G3 nop reward == 0.0",
+    "passed": true,
+    "detail": "reward=0.0"
+   },
+   {
+    "gate": "G4 oracle reward == 1.0",
+    "passed": true,
+    "detail": "reward=1.0"
+   },
+   {
+    "gate": "G5 stability (oracle x3)",
+    "passed": true,
+    "detail": "rewards=[1.0, 1.0, 1.0]"
+   },
+   {
+    "gate": "G6 mutation kill-rate >= 80%",
+    "passed": true,
+    "detail": "5/5 killed (100%); survivors are logged in evidence"
+   },
+   {
+    "gate": "G7 distinct tasks (no shared symbols)",
+    "passed": true,
+    "detail": "5 tasks, shared-symbol pairs: []"
+   }
+  ]
+ },
+ {
+  "task": "click-format-table",
+  "gates": [
+   {
+    "gate": "G0 baseline green",
+    "passed": true,
+    "detail": "2434 passing tests at base commit"
+   },
+   {
+    "gate": "G1 novelty vs base",
+    "passed": true,
+    "detail": "new symbols ['format_table']; already present: []"
+   },
+   {
+    "gate": "G2 spec complete / no solution leak",
+    "passed": true,
+    "detail": "public symbols missing from instruction: []; patch lines copied into tests: 0"
+   },
+   {
+    "gate": "G3 nop reward == 0.0",
+    "passed": true,
+    "detail": "reward=0.0"
+   },
+   {
+    "gate": "G4 oracle reward == 1.0",
+    "passed": true,
+    "detail": "reward=1.0"
+   },
+   {
+    "gate": "G5 stability (oracle x3)",
+    "passed": true,
+    "detail": "rewards=[1.0, 1.0, 1.0]"
+   },
+   {
+    "gate": "G6 mutation kill-rate >= 80%",
+    "passed": true,
+    "detail": "18/19 killed (95%); survivors are logged in evidence"
+   },
+   {
+    "gate": "G7 distinct tasks (no shared symbols)",
+    "passed": true,
+    "detail": "5 tasks, shared-symbol pairs: []"
+   }
+  ]
+ },
+ {
+  "task": "click-prompt-max-attempts",
+  "gates": [
+   {
+    "gate": "G0 baseline green",
+    "passed": true,
+    "detail": "2434 passing tests at base commit"
+   },
+   {
+    "gate": "G1 novelty vs base",
+    "passed": true,
+    "detail": "new symbols ['param:max_attempts']; already present: []"
+   },
+   {
+    "gate": "G2 spec complete / no solution leak",
+    "passed": true,
+    "detail": "public symbols missing from instruction: []; patch lines copied into tests: 0"
+   },
+   {
+    "gate": "G3 nop reward == 0.0",
+    "passed": true,
+    "detail": "reward=0.0"
+   },
+   {
+    "gate": "G4 oracle reward == 1.0",
+    "passed": true,
+    "detail": "reward=1.0"
+   },
+   {
+    "gate": "G5 stability (oracle x3)",
+    "passed": true,
+    "detail": "rewards=[1.0, 1.0, 1.0]"
+   },
+   {
+    "gate": "G6 mutation kill-rate >= 80%",
+    "passed": true,
+    "detail": "5/5 killed (100%); survivors are logged in evidence"
+   },
+   {
+    "gate": "G7 distinct tasks (no shared symbols)",
+    "passed": true,
+    "detail": "5 tasks, shared-symbol pairs: []"
+   }
+  ]
+ },
+ {
+  "task": "click-bytesize-type",
+  "gates": [
+   {
+    "gate": "G0 baseline green",
+    "passed": true,
+    "detail": "2434 passing tests at base commit"
+   },
+   {
+    "gate": "G1 novelty vs base",
+    "passed": true,
+    "detail": "new symbols ['BYTESIZE', 'ByteSize', '_BYTE_SIZE', '_BYTE_UNITS', 'format_bytes']; already present: []"
+   },
+   {
+    "gate": "G2 spec complete / no solution leak",
+    "passed": true,
+    "detail": "public symbols missing from instruction: []; patch lines copied into tests: 0"
+   },
+   {
+    "gate": "G3 nop reward == 0.0",
+    "passed": true,
+    "detail": "reward=0.0"
+   },
+   {
+    "gate": "G4 oracle reward == 1.0",
+    "passed": true,
+    "detail": "reward=1.0"
+   },
+   {
+    "gate": "G5 stability (oracle x3)",
+    "passed": true,
+    "detail": "rewards=[1.0, 1.0, 1.0]"
+   },
+   {
+    "gate": "G6 mutation kill-rate >= 80%",
+    "passed": true,
+    "detail": "38/40 killed (95%); survivors are logged in evidence"
+   },
+   {
+    "gate": "G7 distinct tasks (no shared symbols)",
+    "passed": true,
+    "detail": "5 tasks, shared-symbol pairs: []"
+   }
+  ]
+ }
+]

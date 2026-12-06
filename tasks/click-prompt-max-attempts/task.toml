@@ -1,0 +1,42 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "nexusai/click-prompt-max-attempts"
+version = "1.0.0"
+description = "prompt() retry limit (pallets/click feature task)"
+authors = []
+keywords = ["termui", "interactive"]
+
+[metadata]
+author_name = "NexusAI TaskForge"
+author_email = "unknown"
+difficulty = "easy"
+category = "software_engineering"
+tags = ["termui", "interactive"]
+expert_time_estimate_min = 30.0
+junior_time_estimate_min = 90.0
+base_repo = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+language = "python"
+test_runner = "pytest"
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "shared"
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

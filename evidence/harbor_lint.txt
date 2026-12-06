@@ -1,0 +1,10 @@
+== tasks/click-bytesize-type/
+tasks/click-bytesize-type/task.toml [shared-verifier] Verifier shares the agent sandbox; set verifier.environment_mode = "separate", including shared step overrides.
+== tasks/click-duration-param-type/
+tasks/click-duration-param-type/task.toml [shared-verifier] Verifier shares the agent sandbox; set verifier.environment_mode = "separate", including shared step overrides.
+== tasks/click-format-table/
+tasks/click-format-table/task.toml [shared-verifier] Verifier shares the agent sandbox; set verifier.environment_mode = "separate", including shared step overrides.
+== tasks/click-mutually-exclusive-options/
+tasks/click-mutually-exclusive-options/task.toml [shared-verifier] Verifier shares the agent sandbox; set verifier.environment_mode = "separate", including shared step overrides.
+== tasks/click-prompt-max-attempts/
+tasks/click-prompt-max-attempts/task.toml [shared-verifier] Verifier shares the agent sandbox; set verifier.environment_mode = "separate", including shared step overrides.

@@ -1,0 +1,81 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..0602fd5 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -37,6 +37,7 @@ from .exceptions import MissingParameter as MissingParameter
+ from .exceptions import NoSuchCommand as NoSuchCommand
+ from .exceptions import NoSuchOption as NoSuchOption
+ from .exceptions import UsageError as UsageError
++from .formatting import format_table as format_table
+ from .formatting import HelpFormatter as HelpFormatter
+ from .formatting import wrap_text as wrap_text
+ from .globals import get_current_context as get_current_context
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..6aa7663 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import collections.abc as cabc
++import typing as t
+ from contextlib import contextmanager
+ from gettext import gettext as _
+ 
+@@ -28,6 +29,56 @@ def iter_rows(
+         yield row + ("",) * (col_count - len(row))
+ 
+ 
++def format_table(
++    rows: cabc.Iterable[cabc.Sequence[t.Any]],
++    headers: cabc.Sequence[t.Any] | None = None,
++    align: cabc.Sequence[str] | None = None,
++    padding: int = 2,
++) -> str:
++    """Format rows as a plain-text table with aligned columns.
++
++    Cells are converted with :class:`str`. Column widths are measured with
++    :func:`~click._compat.term_len`, so ANSI styling does not shift columns.
++    Short rows are padded with empty cells. Trailing whitespace is removed
++    from every line. When ``headers`` is given it is followed by a line of
++    dashes under each column.
++
++    :param rows: the table body.
++    :param headers: optional column titles.
++    :param align: per-column alignment, ``"l"`` (default) or ``"r"``.
++    :param padding: number of spaces between columns.
++    """
++    body = [[str(cell) for cell in row] for row in rows]
++    head = None if headers is None else [str(cell) for cell in headers]
++    everything = ([head] if head is not None else []) + body
++
++    if not everything:
++        return ""
++
++    col_count = max(len(row) for row in everything)
++    everything = [row + [""] * (col_count - len(row)) for row in everything]
++    widths = [max(term_len(row[i]) for row in everything) for i in range(col_count)]
++    alignment = list(align or ())
++    alignment += ["l"] * (col_count - len(alignment))
++
++    def render(row: list[str]) -> str:
++        cells = []
++
++        for i, cell in enumerate(row):
++            gap = " " * (widths[i] - term_len(cell))
++            cells.append(gap + cell if alignment[i] == "r" else cell + gap)
++
++        return (" " * padding).join(cells).rstrip()
++
++    lines = [render(row) for row in everything]
++
++    if head is not None:
++        rule = render(["-" * w for w in widths])
++        lines.insert(1, rule)
++
++    return "\n".join(lines)
++
++
+ def wrap_text(
+     text: str,
+     width: int = 78,

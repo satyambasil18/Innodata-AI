@@ -1,0 +1,12 @@
+[
+ "tests/test_feature_taskforge.py::test_attribute_is_stored_and_defaults_to_empty",
+ "tests/test_feature_taskforge.py::test_conflict_is_a_usage_error_in_either_order[args0]",
+ "tests/test_feature_taskforge.py::test_conflict_is_a_usage_error_in_either_order[args1]",
+ "tests/test_feature_taskforge.py::test_defaults_and_envvars_do_not_count_as_given",
+ "tests/test_feature_taskforge.py::test_error_message_text",
+ "tests/test_feature_taskforge.py::test_one_sided_declaration_is_enough",
+ "tests/test_feature_taskforge.py::test_single_use_is_fine[args0-json=False yaml=False name=x\\n]",
+ "tests/test_feature_taskforge.py::test_single_use_is_fine[args1-json=True yaml=False name=x\\n]",
+ "tests/test_feature_taskforge.py::test_single_use_is_fine[args2-json=False yaml=True name=n\\n]",
+ "tests/test_feature_taskforge.py::test_string_is_accepted_for_a_single_name"
+]
