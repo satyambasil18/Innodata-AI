@@ -22,9 +22,12 @@ def outcomes(path):
 
 
 def key(nodeid):
-    file, *rest = nodeid.split("::")
+    # parametrize ids may contain "::" and "/", so split them off first
+    head, bracket, param = nodeid.partition("[")
+    file, *rest = head.split("::")
     mod = file[:-3].replace("/", ".")
-    return (tuple(mod.split(".") + rest[:-1]), rest[-1])
+    name = rest[-1] + (bracket + param)
+    return (tuple(mod.split(".") + rest[:-1]), name)
 
 
 def main(junit, f2p_path, p2p_path):

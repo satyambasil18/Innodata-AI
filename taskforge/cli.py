@@ -12,6 +12,10 @@ app = typer.Typer(help="TaskForge - Coding Task Factory for pallets/click (team 
 WORK = Path("work")
 
 
+def slug_name(d: Path) -> str:
+    return d.name
+
+
 def _srcs(src: Path) -> list[Path]:
     return sorted(p for p in src.iterdir() if (p / "spec.json").exists())
 
@@ -80,6 +84,9 @@ def validate(
         spec = load_spec(s)
         patch = (s / "solution.patch").read_text()
         d = out / spec.slug
+        packaged = (d / "tests" / "grade.py").read_text()
+        if packaged != (Path(__file__).parent / "grade.py").read_text():
+            raise typer.BadParameter(f"{slug_name(d)}: packaged grade.py is stale - run `taskforge generate` again")
         f2p = json.loads((d / "tests" / "fail_to_pass.json").read_text())
         rep = TaskReport(task=spec.slug, gates=[g0, gates.novelty(repo, patch), gates.spec_lint(s, patch)])
         rep.gates += gates.nop_oracle(repo, s, f2p, p2p, work)
